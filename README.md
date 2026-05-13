@@ -272,3 +272,188 @@ src/
 | `signal-hook` | Graceful signal handling in JSON watch mode |
 | `procfs` *(Linux only)* | `/proc` filesystem parsing |
 | `nix` *(macOS only)* | POSIX signal sending |
+
+
+
+## Examples
+
+
+```
+portwatch git:(master) ✗  ./target/release/portwatch list
+┌───────┬───────┬──────────────────────┬───────┬───────────────────────────┬─────────────────────┐
+│ PORT  │ PROTO │ STATE                │ PID   │ PROCESS                   │ SERVICE             │
+├───────┼───────┼──────────────────────┼───────┼───────────────────────────┼─────────────────────┤
+│ 1900  │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 3000  │ TCP   │ LISTEN      │ 28888 │ node                      │ Dev server (common) │
+│ 4983  │ TCP   │ LISTEN      │ 22524 │ node                      │ —                   │
+│ 5000  │ TCP   │ LISTEN      │ 98139 │ ControlCenter             │ —                   │
+│ 5000  │ TCP   │ LISTEN      │ 98139 │ ControlCenter             │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5353  │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 5450  │ TCP   │ LISTEN      │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ ESTABLISHED │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ ESTABLISHED │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ ESTABLISHED │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ LISTEN      │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ ESTABLISHED │ 19690 │ com.docker.backend        │ —                   │
+│ 6463  │ TCP   │ LISTEN      │ 73366 │ Discord Helper (Renderer) │ —                   │
+│ 7000  │ TCP   │ LISTEN      │ 98139 │ ControlCenter             │ —                   │
+│ 7000  │ TCP   │ LISTEN      │ 98139 │ ControlCenter             │ —                   │
+│ 7768  │ TCP   │ LISTEN      │ 49029 │ Spotify                   │ —                   │
+│ 9000  │ TCP   │ LISTEN      │ 56625 │ node                      │ —                   │
+│ 9050  │ TCP   │ LISTEN      │ 56625 │ node                      │ —                   │
+│ 9187  │ TCP   │ LISTEN      │ 19867 │ tilt                      │ —                   │
+│ 9187  │ TCP   │ LISTEN      │ 19867 │ tilt                      │ —                   │
+│ 10350 │ TCP   │ LISTEN      │ 19867 │ tilt                      │ —                   │
+│ 14080 │ TCP   │ ESTABLISHED │ 3582  │ Code Helper (Plugin)      │ —                   │
+│ 14080 │ TCP   │ LISTEN      │ 3582  │ Code Helper (Plugin)      │ —                   │
+│ 49204 │ TCP   │ ESTABLISHED │ 28888 │ node                      │ —                   │
+│ 49206 │ TCP   │ ESTABLISHED │ 29238 │ node                      │ —                   │
+│ 49208 │ TCP   │ ESTABLISHED │ 28888 │ node                      │ —                   │
+│ 49209 │ TCP   │ ESTABLISHED │ 29252 │ node                      │ —                   │
+│ 49883 │ TCP   │ ESTABLISHED │ 64064 │ claude.exe                │ —                   │
+│ 50013 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 50433 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 50756 │ TCP   │ ESTABLISHED │ 72169 │ zoom.us                   │ —                   │
+│ 50840 │ UDP   │ UNKNOWN     │ 48586 │ Slack Helper              │ —                   │
+│ 50851 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 50921 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 51109 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 51168 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 51254 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 51309 │ TCP   │ ESTABLISHED │ 21579 │ Code Helper               │ —                   │
+│ 51322 │ TCP   │ ESTABLISHED │ 21579 │ Code Helper               │ —                   │
+│ 51713 │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 52165 │ UDP   │ UNKNOWN     │ 78224 │ Notion Helper             │ —                   │
+│ 53123 │ TCP   │ ESTABLISHED │ 64064 │ claude.exe                │ —                   │
+│ 54989 │ UDP   │ UNKNOWN     │ 73242 │ Discord Helper            │ —                   │
+│ 56270 │ TCP   │ ESTABLISHED │ 3857  │ claude.exe                │ —                   │
+│ 56945 │ TCP   │ LISTEN      │ 63895 │ Code Helper (Plugin)      │ —                   │
+│ 56945 │ TCP   │ ESTABLISHED │ 63895 │ Code Helper (Plugin)      │ —                   │
+│ 57571 │ UDP   │ UNKNOWN     │ 663   │ sharingd                  │ —                   │
+│ 57621 │ UDP   │ UNKNOWN     │ 49029 │ Spotify                   │ —                   │
+│ 57624 │ TCP   │ LISTEN      │ 49029 │ Spotify                   │ —                   │
+│ 62101 │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 62526 │ UDP   │ UNKNOWN     │ 77117 │ Google Chrome Helper      │ —                   │
+│ 63341 │ TCP   │ LISTEN      │ 607   │ rapportd                  │ —                   │
+│ 63341 │ TCP   │ LISTEN      │ 607   │ rapportd                  │ —                   │
+│ 63357 │ TCP   │ ESTABLISHED │ 49038 │ Spotify Helper            │ —                   │
+│ 63487 │ TCP   │ LISTEN      │ 49029 │ Spotify                   │ —                   │
+│ 63899 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 63902 │ TCP   │ ESTABLISHED │ 49038 │ Spotify Helper            │ —                   │
+│ 64061 │ TCP   │ ESTABLISHED │ 49038 │ Spotify Helper            │ —                   │
+│ 64290 │ TCP   │ LISTEN      │ 19867 │ tilt                      │ —                   │
+│ 64290 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 64293 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 64294 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 64306 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64319 │ TCP   │ ESTABLISHED │ 72169 │ zoom.us                   │ —                   │
+│ 64320 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64322 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64324 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64327 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64334 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64337 │ TCP   │ ESTABLISHED │ 48586 │ Slack Helper              │ —                   │
+│ 64366 │ TCP   │ ESTABLISHED │ 72169 │ zoom.us                   │ —                   │
+│ 64374 │ TCP   │ ESTABLISHED │ 49029 │ Spotify                   │ —                   │
+│ 64399 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 64401 │ TCP   │ ESTABLISHED │ 77117 │ Google Chrome Helper      │ —                   │
+│ 64475 │ TCP   │ ESTABLISHED │ 73242 │ Discord Helper            │ —                   │
+│ 64496 │ TCP   │ ESTABLISHED │ 49038 │ Spotify Helper            │ —                   │
+│ 64502 │ TCP   │ ESTABLISHED │ 78224 │ Notion Helper             │ —                   │
+│ 64574 │ TCP   │ ESTABLISHED │ 64064 │ claude.exe                │ —                   │
+│ 64584 │ TCP   │ ESTABLISHED │ 5890  │ Notion Calendar Helper    │ —                   │
+│ 64620 │ TCP   │ ESTABLISHED │ 19867 │ tilt                      │ —                   │
+│ 64703 │ TCP   │ ESTABLISHED │ 64064 │ claude.exe                │ —                   │
+│ 65419 │ TCP   │ ESTABLISHED │ 28888 │ node                      │ —                   │
+│ 65420 │ TCP   │ ESTABLISHED │ 28936 │ node                      │ —                   │
+└───────┴───────┴──────────────────────┴───────┴───────────────────────────┴─────────────────────┘
+➜  portwatch git:(master) ✗   ./target/release/portwatch list --protocol tcp --state listen
+┌───────┬───────┬─────────────────┬───────┬───────────────────────────┬─────────────────────┐
+│ PORT  │ PROTO │ STATE           │ PID   │ PROCESS                   │ SERVICE             │
+├───────┼───────┼─────────────────┼───────┼───────────────────────────┼─────────────────────┤
+│ 3000  │ TCP   │ LISTEN │ 28888 │ node                      │ Dev server (common) │
+│ 4983  │ TCP   │ LISTEN │ 22524 │ node                      │ —                   │
+│ 5000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 5000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 5450  │ TCP   │ LISTEN │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ LISTEN │ 19690 │ com.docker.backend        │ —                   │
+│ 6463  │ TCP   │ LISTEN │ 73366 │ Discord Helper (Renderer) │ —                   │
+│ 7000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 7000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 7768  │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 9000  │ TCP   │ LISTEN │ 56625 │ node                      │ —                   │
+│ 9050  │ TCP   │ LISTEN │ 56625 │ node                      │ —                   │
+│ 9187  │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 9187  │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 10350 │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 14080 │ TCP   │ LISTEN │ 3582  │ Code Helper (Plugin)      │ —                   │
+│ 51333 │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 56945 │ TCP   │ LISTEN │ 63895 │ Code Helper (Plugin)      │ —                   │
+│ 57624 │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 63341 │ TCP   │ LISTEN │ 607   │ rapportd                  │ —                   │
+│ 63341 │ TCP   │ LISTEN │ 607   │ rapportd                  │ —                   │
+│ 64290 │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+└───────┴───────┴─────────────────┴───────┴───────────────────────────┴─────────────────────┘
+➜  portwatch git:(master) ✗ ./target/release/portwatch list --json | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d), 'ports')" 
+184 ports
+➜  portwatch git:(master) ✗  ./target/release/portwatch list --sort name --state listen --no-color
+┌───────┬───────┬────────┬───────┬───────────────────────────┬─────────────────────┐
+│ PORT  │ PROTO │ STATE  │ PID   │ PROCESS                   │ SERVICE             │
+├───────┼───────┼────────┼───────┼───────────────────────────┼─────────────────────┤
+│ 14080 │ TCP   │ LISTEN │ 3582  │ Code Helper (Plugin)      │ —                   │
+│ 56945 │ TCP   │ LISTEN │ 63895 │ Code Helper (Plugin)      │ —                   │
+│ 5000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 5000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 7000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 7000  │ TCP   │ LISTEN │ 98139 │ ControlCenter             │ —                   │
+│ 6463  │ TCP   │ LISTEN │ 73366 │ Discord Helper (Renderer) │ —                   │
+│ 7768  │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 51620 │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 57624 │ TCP   │ LISTEN │ 49029 │ Spotify                   │ —                   │
+│ 5450  │ TCP   │ LISTEN │ 19690 │ com.docker.backend        │ —                   │
+│ 6443  │ TCP   │ LISTEN │ 19690 │ com.docker.backend        │ —                   │
+│ 3000  │ TCP   │ LISTEN │ 28888 │ node                      │ Dev server (common) │
+│ 4983  │ TCP   │ LISTEN │ 22524 │ node                      │ —                   │
+│ 9000  │ TCP   │ LISTEN │ 56625 │ node                      │ —                   │
+│ 9050  │ TCP   │ LISTEN │ 56625 │ node                      │ —                   │
+│ 63341 │ TCP   │ LISTEN │ 607   │ rapportd                  │ —                   │
+│ 63341 │ TCP   │ LISTEN │ 607   │ rapportd                  │ —                   │
+│ 9187  │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 9187  │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 10350 │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+│ 64290 │ TCP   │ LISTEN │ 19867 │ tilt                      │ —                   │
+└───────┴───────┴────────┴───────┴───────────────────────────┴─────────────────────┘
+```
